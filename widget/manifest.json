@@ -1,0 +1,40 @@
+{
+  "layout": "layout.json",
+  "config": {},
+  "interval": { "seconds": 60 },
+  "data": {
+    "interval": 60,
+    "endpoint": "https://ipudding1986-eng.github.io/Even-Outing/widget-data.json",
+    "request": {
+      "method": "GET",
+      "url": "https://ipudding1986-eng.github.io/Even-Outing/widget-data.json"
+    },
+    "responseMap": {
+      "date": "$.date",
+      "time": "$.time",
+      "index": "$.index",
+      "title": "$.title",
+      "place": "$.place",
+      "summary": "$.summary"
+    }
+  },
+  "defaultData": {
+    "config": {},
+    "response": {
+      "date": "12월 26일 (토)",
+      "time": "07:30 기준",
+      "index": "1/5",
+      "title": "산타와 루돌프",
+      "place": "목동 코바코홀",
+      "summary": "실내 가족뮤지컬"
+    }
+  },
+  "bindings": {
+    "date": { "from": "data.date" },
+    "time": { "from": "data.time" },
+    "index": { "from": "data.index" },
+    "title": { "from": "data.title" },
+    "place": { "from": "data.place" },
+    "summary": { "from": "data.summary" }
+  }
+}

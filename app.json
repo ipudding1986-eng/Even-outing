@@ -1,0 +1,24 @@
+{
+  "package_id": "com.ipudding1986.outingdashboard",
+  "edition": "202601",
+  "name": "오늘 갈 만한 곳",
+  "version": "0.1.0",
+  "min_app_version": "2.5.0",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "GitHub Pages의 places.json 최신 나들이 피드와 음성 질의 릴레이 서버(ai-office-relay)를 호출해 오늘 갈 만한 곳을 안경 화면에 보여줍니다.",
+      "whitelist": [
+        "https://ipudding1986-eng.github.io",
+        "https://ai-office-relay-wp3y.onrender.com"
+      ]
+    },
+    {
+      "name": "g2-microphone",
+      "desc": "말로 '오늘 갈 만한 곳 알려줘' 등 나들이 조건을 질문하기 위해 안경 마이크를 사용합니다."
+    }
+  ],
+  "supported_languages": ["ko"]
+}

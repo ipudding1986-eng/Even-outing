@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Even G2 오늘 갈 만한 곳 대시보드 · 576×288 프리뷰</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-head">
+      <div class="title-block">
+        <p class="eyebrow">EVEN REALITIES G2 · 576×288 MONO GREEN</p>
+        <h1>오늘 갈 만한 곳 대시보드</h1>
+        <p class="subtitle" id="feed-label">12월 26일(토) 오늘 갈 만한 곳 5곳</p>
+      </div>
+      <div class="badges">
+        <span class="badge" id="mode-badge" title="실행 모드">PREVIEW</span>
+        <span class="badge" id="source-badge" title="장소 데이터 출처">내장 데이터</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="stage" aria-label="안경 화면 프리뷰">
+        <div class="lens-viewport" id="lens-viewport">
+          <div class="lens" id="lens" role="img" aria-live="polite" aria-label="안경에 표시되는 오늘 갈 만한 곳 화면">
+            <div class="lens-lines" id="lens-text"></div>
+          </div>
+        </div>
+
+        <div class="lens-meta" aria-hidden="true">
+          <span class="meta-chip"><span class="meta-k">시각</span><span id="clock-big">--:--</span></span>
+          <span class="meta-chip"><span class="meta-k">장소</span><span id="counter-big">-/-</span></span>
+          <span class="meta-chip"><span class="meta-k">보기</span><span id="filter-big">전체</span></span>
+          <span class="meta-chip"><span class="meta-k">자동 넘김</span><span id="auto-indicator">OFF</span></span>
+        </div>
+
+        <div class="controls" role="group" aria-label="화면 조작">
+          <button type="button" class="btn" id="btn-prev">◀ 이전 <kbd>←</kbd></button>
+          <button type="button" class="btn" id="btn-next">다음 ▶ <kbd>→</kbd></button>
+          <button type="button" class="btn" id="btn-detail">상세 보기 <kbd>Enter</kbd></button>
+          <button type="button" class="btn" id="btn-auto" aria-pressed="false">자동 넘김 OFF <kbd>A</kbd></button>
+          <a class="btn btn-link" id="link-open" href="#" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a>
+        </div>
+
+        <div class="controls filter-row" id="filter-buttons" role="group" aria-label="필터 (컨텍스트 메뉴와 같은 4가지)">
+          <button type="button" class="btn btn-chip" data-filter="all">전체 5곳 <kbd>1</kbd></button>
+          <button type="button" class="btn btn-chip" data-filter="indoor">실내만 <kbd>2</kbd></button>
+          <button type="button" class="btn btn-chip" data-filter="free">무료만 <kbd>3</kbd></button>
+          <button type="button" class="btn btn-chip" data-filter="night">야간축제 <kbd>4</kbd></button>
+        </div>
+      </section>
+
+      <section class="voice-panel" aria-label="가상 음성 질의 테스트">
+        <h2>🎤 가상 음성 질의 <span class="pill">프리뷰 테스트</span></h2>
+        <p class="voice-desc">
+          안경에서는 <b>컨텍스트 메뉴 → 말로 물어보기</b>를 고르면 G2 마이크로 질문을 듣고(16kHz PCM → WAV),
+          <code>POST /even-outing/voice-query</code>(Whisper STT → 조건 매칭)로 장소를 걸러 보여줍니다.
+          서버가 아직 <b>STT 키 미설정/503/네트워크 오류</b>면 안경 화면에 <b>“음성 서버 설정 대기 중 / 탭해 목록 보기”</b>로 폴백하고,
+          아래 예시 문장으로 누르면 같은 흐름을 <b>로컬 키워드 매칭</b>으로 바로 볼 수 있습니다.
+        </p>
+        <div class="controls voice-row" id="voice-buttons" role="group" aria-label="가상 음성 질의 예시">
+          <button type="button" class="btn btn-voice" data-voice="실내 무료 추천">🎤 “실내 무료 추천”</button>
+          <button type="button" class="btn btn-voice" data-voice="아이랑 공연">🎤 “아이랑 공연”</button>
+          <button type="button" class="btn btn-voice" data-voice="야간 빛축제">🎤 “야간 빛축제”</button>
+          <button type="button" class="btn btn-voice" data-voice="무료 전시">🎤 “무료 전시”</button>
+          <button type="button" class="btn btn-stop" id="btn-voice-stop" hidden>■ 중지하고 묻기</button>
+        </div>
+        <p class="voice-status" id="voice-status" aria-live="polite">대기 중 — 아래 예시 문장을 누르면 말로 물었을 때의 흐름을 볼 수 있습니다.</p>
+      </section>
+
+      <section class="place-list-section" aria-label="오늘 갈 만한 곳 목록">
+        <h2>오늘의 5곳 <span class="pill">2026-12-26(토) · 강서구 화곡동 강추위 -13°C ~ -6°C</span></h2>
+        <ol id="place-list"></ol>
+      </section>
+
+      <p class="hints">
+        키보드 <kbd>↑</kbd>/<kbd>←</kbd> 이전 · <kbd>↓</kbd>/<kbd>→</kbd>/<kbd>Space</kbd> 다음 ·
+        <kbd>Enter</kbd>/화면 탭 상세·요약(음성 녹음 중엔 중지) · <kbd>A</kbd> 자동 넘김(10초) ·
+        <kbd>1</kbd>~<kbd>4</kbd> 전체/실내/무료/야간 필터 · <kbd>Esc</kbd> 목록으로.
+        Even G2에서는 <b>스와이프</b>로 다음/이전, <b>탭</b>으로 상세 전환·녹음 중지,
+        <b>더블 탭</b>으로 종료, <b>롱 프레스</b>로 자동 넘김,
+        <b>탭 후 롱 프레스(컨텍스트 메뉴)</b>로 전체 5곳 / 실내만 / 무료만 / 야간축제 / 자동 넘김 / 말로 물어보기.
+      </p>
+    </main>
+
+    <footer class="page-foot">
+      <span>places.json + 내장 폴백 · <span id="foot-mode">브라우저 프리뷰 모드</span></span>
+      <span>음성 질의: ai-office-relay /even-outing/voice-query (미설정 시 로컬 폴백)</span>
+    </footer>
+  </div>
+
+  <noscript>이 프리뷰는 JavaScript가 필요합니다.</noscript>
+
+  <script src="even-bridge.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
