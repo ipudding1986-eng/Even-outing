@@ -19,7 +19,7 @@
   var MAX_TITLE_LINES = 2;
   var MAX_BLURB_LINES = 2;
   var LOCAL_FEED_URL = './places.json';
-  var REMOTE_FEED_URL = 'https://ipudding1986-eng.github.io/Even-Outing/places.json';
+  var REMOTE_FEED_URL = 'https://ipudding1986-eng.github.io/Even-outing/places.json';
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
   var VOICE_MAX_RECORD_MS = 6000;        // 최대 녹음 길이(6초) 후 자동 중지

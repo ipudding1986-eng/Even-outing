@@ -27,7 +27,7 @@ MAX_LINES_SCREEN = 10  # 288px - padding 16px = 272px / 27px ≈ 10줄
 MAX_COLS = 26
 PAGES_ORIGIN = "https://ipudding1986-eng.github.io"
 RELAY_ORIGIN = "https://ai-office-relay-wp3y.onrender.com"
-REMOTE_FEED_URL = "https://ipudding1986-eng.github.io/Even-Outing/places.json"
+REMOTE_FEED_URL = "https://ipudding1986-eng.github.io/Even-outing/places.json"
 VOICE_QUERY_URL = "https://ai-office-relay-wp3y.onrender.com/even-outing/voice-query"
 MENU_LABELS = ["전체 5곳", "실내만", "무료만", "야간축제", "자동 넘김", "말로 물어보기"]
 VOICE_SAMPLES = ["실내 무료 추천", "아이랑 공연", "야간 빛축제"]
@@ -359,8 +359,8 @@ def check_widget(feed):
     endpoint = data.get("endpoint", "")
     if not endpoint.startswith("https://"):
         err("widget/manifest.json: data.endpoint는 https여야 합니다")
-    if endpoint != "https://ipudding1986-eng.github.io/Even-Outing/widget-data.json":
-        err(f"widget/manifest.json: data.endpoint가 Even-Outing Pages 주소가 아닙니다 — {endpoint}")
+    if endpoint != "https://ipudding1986-eng.github.io/Even-outing/widget-data.json":
+        err(f"widget/manifest.json: data.endpoint가 Even-outing Pages 주소가 아닙니다 — {endpoint}")
     if data.get("request", {}).get("url") != endpoint:
         err("widget/manifest.json: data.request.url은 data.endpoint와 같아야 합니다 (업로드 호환)")
     if data.get("request", {}).get("method", "GET") != "GET":

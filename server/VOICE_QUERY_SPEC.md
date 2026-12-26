@@ -40,7 +40,7 @@ POST https://ai-office-relay-wp3y.onrender.com/even-outing/voice-query
 | `STT_MODEL` | 아니오 | groq=`whisper-large-v3-turbo`, openai=`whisper-1` | Whisper 모델 |
 | `STT_LANGUAGE` | 아니오 | `ko` | Whisper language 힌트 |
 | `STT_TIMEOUT_SECONDS` | 아니오 | `20` | STT HTTP 타임아웃 |
-| `EVEN_OUTING_SOURCE_URL` | 아니오 | `https://ipudding1986-eng.github.io/Even-Outing/places.json` | 장소 피드(5분 인메모리 캐시) |
+| `EVEN_OUTING_SOURCE_URL` | 아니오 | `https://ipudding1986-eng.github.io/Even-outing/places.json` | 장소 피드(5분 인메모리 캐시) |
 | `EVEN_OUTING_SOURCE_JSON` | 아니오 | (없음) | 개발/테스트용 로컬 `places.json` 경로 |
 | `EVEN_OUTING_MAX_AUDIO_BYTES` | 아니오 | `1048576` | 업로드 오디오 상한(1 MB) |
 | `ALLOWED_ORIGINS` | — | 기존 값 | 여기에 `https://ipudding1986-eng.github.io`를 추가해야 브라우저 프리뷰 fetch가 CORS를 통과합니다 |
@@ -201,4 +201,4 @@ STT 텍스트(또는 텍스트 질의)를 소문자로 정규화해 아래 키�
 같은 파일에 `GET /even-outing-widget`(1분마다 1/5→5/5 회전, `date/time/index/title/place/summary` 응답)도
 있어, 원하면 `widget/manifest.json`의 `endpoint`·`request.url`을
 `https://ai-office-relay-wp3y.onrender.com/even-outing-widget`으로 두 곳만 바꾸면 1분 회전 Widget이 됩니다
-(현재 manifest는 정적 `…/Even-Outing/widget-data.json` — `scripts/validate.py`가 이 주소를 검사).
+(현재 manifest는 정적 `…/Even-outing/widget-data.json` — `scripts/validate.py`가 이 주소를 검사).

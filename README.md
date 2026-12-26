@@ -200,7 +200,7 @@ python3 scripts/validate.py           # 정적 검증 (줄 수·권한·Widget·
 
 ## 5. Widget
 
-- `widget/manifest.json`: 60초마다 `GET https://ipudding1986-eng.github.io/Even-Outing/widget-data.json`
+- `widget/manifest.json`: 60초마다 `GET https://ipudding1986-eng.github.io/Even-outing/widget-data.json`
   (responseMap/bindings: `date` `time` `index` `title` `place` `summary`; defaultData 각 32 UTF-8 바이트 이하).
 - `widget/layout.json`: Card(352×288, 16컬럼) / Expanded(576×288, 26.4컬럼) 각각 텍스트 6개
   (`date` `time` `index` `title` `place` `summary`).
@@ -218,27 +218,27 @@ npx @evenrealities/evenhub-cli@0.3.2 pack app.json dist -o even-g2-outing-dashbo
 
 이 작업에서 CLI **0.3.2**로 실제 패키징했습니다:
 
-- `/workspace/even-g2-outing-dashboard.ehpk` — **83,385 bytes**, `package_id` `com.ipudding1986.outingdashboard`, version `0.1.0`, min_app_version `2.5.0`, warnings `[]`, ok `true`
-- SHA-256 `5217f5adced0ef0d4356bf90c1356353bf2a9baf3f6fdcd14944123f5e78ac86` (같은 dist로 두 번 패킹 → 바이트 동일)
-- `/workspace/even-g2-outing-dashboard.zip` — 프로젝트 소스 압축본 (`.git`, `dist`, caches 제외)
+- **v0.1.1 (2026-12-26, 저장소 이름 `Even-outing` 반영)** — `/workspace/even-g2-outing-dashboard-v0.1.1.ehpk` — **83,380 bytes**, `package_id` `com.ipudding1986.outingdashboard`, version `0.1.1`, min_app_version `2.5.0`, warnings `[]`, ok `true`
+  - SHA-256 `1a7923d7a622f7060a5b35f582564ae04bd049706abd0c24fea433116803a05c`
+  - `app.js` `REMOTE_FEED_URL`·`widget/manifest.json` endpoint가 `…/Even-outing/…`로 수정된 패키지
+- v0.1.0 (같은 날 오전 첫 패키지, `/workspace/even-g2-outing-dashboard.ehpk`) — 83,385 bytes, SHA-256 `5217f5adced0ef0d4356bf90c1356353bf2a9baf3f6fdcd14944123f5e78ac86` — **저장소 이름이 `Even-Outing`(대문자 O) 플레이스홀더이던 시절 빌드라 피드·Widget 주소가 404가 됩니다. v0.1.1로 올려 주세요.**
+- `/workspace/even-g2-outing-dashboard.zip` — v0.1.0 소스 압축본 · `/workspace/even-g2-outing-dashboard-v0.1.1.zip` — v0.1.1 소스 압축본 (둘 다 `.git`, `dist`, caches 제외)
 
-Even Hub 계정 로그인·업로드는 하지 않았습니다. GitHub 새 저장소 생성은 이 환경의 GitHub 연결이
-`Resource not accessible by integration (createRepository)` 403으로 막혀 있어 시도하지 않았습니다.
+Even Hub 계정 로그인·업로드는 하지 않았습니다.
 
-### 배포 예정 주소 (저장소: `ipudding1986-eng/Even-Outing`, 아직 없음 — 정민님이 생성 필요)
+### 배포 주소 (저장소: `ipudding1986-eng/Even-outing`)
 
-- 저장소: <https://github.com/ipudding1986-eng/Even-Outing>
-- Pages: <https://ipudding1986-eng.github.io/Even-Outing/>
-- 피드: `…/Even-Outing/places.json` · Widget: `…/Even-Outing/widget-data.json`
+- 저장소: <https://github.com/ipudding1986-eng/Even-outing> (Public, 정민님이 2026-12-26 07:35 KST 생성)
+- Pages: <https://ipudding1986-eng.github.io/Even-outing/>
+- 피드: `…/Even-outing/places.json` · Widget: `…/Even-outing/widget-data.json`
 
-`app.js`의 `REMOTE_FEED_URL`·`app.json` network whitelist·`widget/manifest.json` endpoint가 이 주소로 맞춰져 있습니다.
+`app.js`의 `REMOTE_FEED_URL`·`app.json` network whitelist·`widget/manifest.json` endpoint가 이 주소(저장소 이름 `Even-outing`, 소문자 o)로 맞춰져 있습니다.
 Pages가 아직 없으면 앱은 번들된 `places.json`/내장 폴백으로 그대로 동작합니다.
 
-1. <https://github.com/new> → Repository name `Even-Outing` → Public → (README 없이) Create
-2. `cd even-g2-outing-dashboard && git remote add origin https://github.com/ipudding1986-eng/Even-Outing.git && git push -u origin main`
-3. Settings → Pages → Deploy from a branch → `main` / `/ (root)` → Save
-4. 확인: `https://ipudding1986-eng.github.io/Even-Outing/` · `…/places.json` · `…/widget-data.json`
-5. (음성 질의 서버까지 켤 때) `server/VOICE_QUERY_SPEC.md` §7 — relay에 라우터 추가 + `STT_API_KEY` 설정 후 배포
+1. (완료) 저장소 생성 → `git remote add origin https://github.com/ipudding1986-eng/Even-outing.git && git push -u origin main` (2026-12-26)
+2. Pages: <https://github.com/ipudding1986-eng/Even-outing/settings/pages> → Build and deployment → Source: `Deploy from a branch` → Branch: `main` / `/ (root)` → Save
+3. 확인: `https://ipudding1986-eng.github.io/Even-outing/` · `…/places.json` · `…/widget-data.json`
+4. (음성 질의 서버까지 켤 때) `server/VOICE_QUERY_SPEC.md` §7 — relay에 라우터 추가 + `STT_API_KEY` 설정 후 배포
 
 ---
 

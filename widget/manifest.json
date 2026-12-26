@@ -4,10 +4,10 @@
   "interval": { "seconds": 60 },
   "data": {
     "interval": 60,
-    "endpoint": "https://ipudding1986-eng.github.io/Even-Outing/widget-data.json",
+    "endpoint": "https://ipudding1986-eng.github.io/Even-outing/widget-data.json",
     "request": {
       "method": "GET",
-      "url": "https://ipudding1986-eng.github.io/Even-Outing/widget-data.json"
+      "url": "https://ipudding1986-eng.github.io/Even-outing/widget-data.json"
     },
     "responseMap": {
       "date": "$.date",

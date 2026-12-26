@@ -29,7 +29,7 @@ from fastapi.responses import JSONResponse
 
 router = APIRouter()
 
-DEFAULT_SOURCE_URL = "https://ipudding1986-eng.github.io/Even-Outing/places.json"
+DEFAULT_SOURCE_URL = "https://ipudding1986-eng.github.io/Even-outing/places.json"
 CACHE_TTL_SECONDS = 300
 MAX_AUDIO_BYTES = 1024 * 1024          # 1 MB
 MAX_AUDIO_SECONDS = 10
