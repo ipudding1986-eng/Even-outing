@@ -235,8 +235,9 @@ Even Hub 계정 로그인·업로드는 하지 않았습니다.
 `app.js`의 `REMOTE_FEED_URL`·`app.json` network whitelist·`widget/manifest.json` endpoint가 이 주소(저장소 이름 `Even-outing`, 소문자 o)로 맞춰져 있습니다.
 Pages가 아직 없으면 앱은 번들된 `places.json`/내장 폴백으로 그대로 동작합니다.
 
-1. (완료) 저장소 생성 → `git remote add origin https://github.com/ipudding1986-eng/Even-outing.git && git push -u origin main` (2026-12-26)
-2. Pages: <https://github.com/ipudding1986-eng/Even-outing/settings/pages> → Build and deployment → Source: `Deploy from a branch` → Branch: `main` / `/ (root)` → Save
+1. (완료) 저장소 생성 → `git remote add origin https://github.com/ipudding1986-eng/Even-outing.git && git push -u origin main` (2026-12-26, `main` 커밋 `161ef2f` → `dbd53a3`)
+2. (정민님 직접 설정 필요) Pages: <https://github.com/ipudding1986-eng/Even-outing/settings/pages> → Build and deployment → Source: `Deploy from a branch` → Branch: `main` / `/ (root)` → Save
+   - 2026-12-26 Pages 활성화 API(`POST repos/ipudding1986-eng/Even-outing/pages`)를 1회 시도했으나 GitHub 연결 권한 제한 **403 `Resource not accessible by integration`**으로 막혀 화면에서 직접 켜야 합니다.
 3. 확인: `https://ipudding1986-eng.github.io/Even-outing/` · `…/places.json` · `…/widget-data.json`
 4. (음성 질의 서버까지 켤 때) `server/VOICE_QUERY_SPEC.md` §7 — relay에 라우터 추가 + `STT_API_KEY` 설정 후 배포
 
@@ -255,6 +256,7 @@ Pages가 아직 없으면 앱은 번들된 `places.json`/내장 폴백으로 그
 | 서버 참고 구현 | `python3 -m pytest server/test_even_outing_voice.py -q` | **10 passed** (텍스트 질의·조건 매칭·503 미설정·mock STT 200·422·413·400) |
 | 정적 서버 | `python3 -m http.server` + curl 12개 경로 | 모두 200 |
 | 패키징 | `evenhub pack … --sdk-ver 0.0.16` (CLI 0.3.2) | `ok:true`, 83,385 bytes, warnings `[]`, 재패킹 바이트 동일 |
+| 저장소 이름 반영(v0.1.1, 2026-12-26) | `Even-Outing` → `Even-outing` 일괄 치환 후 `validate.py`·`node --check`·`pytest`·`evenhub pack` 재실행 | validate 통과 · node --check 통과 · pytest 10 passed · ehpk `ok:true` 83,380 bytes |
 
 ### 미검증 / 실기기에서 확인할 것
 
