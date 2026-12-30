@@ -31,12 +31,21 @@ REMOTE_FEED_URL = "https://ipudding1986-eng.github.io/Even-outing/places.json"
 VOICE_QUERY_URL = "https://ai-office-relay-wp3y.onrender.com/even-outing/voice-query"
 MENU_LABELS = ["전체 5곳", "실내만", "무료만", "야간축제", "자동 넘김", "말로 물어보기"]
 VOICE_SAMPLES = ["실내 무료 추천", "아이랑 공연", "야간 빛축제"]
-VOICE_EXPECT = {
-    "실내 무료 추천": {2, 3, 4},
-    "아이랑 공연": {1},
-    "야간 빛축제": {5},
-    "무료 전시": {2, 3, 4},
-}
+VOICE_QUERIES = ["실내 무료 추천", "아이랑 공연", "야간 빛축제", "무료 전시"]
+
+
+def build_voice_expect(items):
+    """오늘의 places.json 플래그에서 각 대표 음성 질의의 기대 매칭 id를 계산한다.
+    (날짜마다 장소 구성이 바뀌므로 고정 id를 쓰지 않는다.)"""
+    return {
+        "실내 무료 추천": {it["id"] for it in items if it["indoor"] and it["free"]},
+        "아이랑 공연": {it["id"] for it in items
+                        if re.search(r"공연|뮤지컬|연극|콘서트", it["category"] + " " + it["title"])},
+        "야간 빛축제": {it["id"] for it in items if it["night"]},
+        "무료 전시": {it["id"] for it in items
+                      if it["free"] and re.search(r"전시|박물관|과학관|체험",
+                                                  " ".join([it["category"], it["title"], it["place"], it["blurb"]]))},
+    }
 
 
 def err(msg: str):
@@ -501,7 +510,9 @@ def check_voice_matching(feed):
     if not feed or not isinstance(feed.get("items"), list):
         return
     items = feed["items"]
-    for text, expect in VOICE_EXPECT.items():
+    expect_map = build_voice_expect(items)
+    for text in VOICE_QUERIES:
+        expect = expect_map[text]
         got = set(voice_match(items, text))
         if got != expect:
             err(f"음성 매칭 규칙: '{text}' → {sorted(got)} (기대 {sorted(expect)})")
